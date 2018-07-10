@@ -88,6 +88,46 @@ To Send An Async Request
 To Use The Response
 - use the `.responseText` property - holds the text of the async request's response
 
+***
+
+## AJAX with jQuery
+
+jQuery's `ajax()` method is used to handle all asynchronous requests. The most common way to use `ajax()` method is with javaScript configuration object, since everything can be set inside the configuration object.
+
+```
+$.ajax(<just a configuration object>);
+```
+
+### Making an Ajax call
+
+A simple Ajax request would look like this:
+
+```
+$.ajax({
+    url: 'https://swapi.co/api/people/1/'
+});
+```
+
+
+Just like setting up an XHR object, the response is handled separately with a `.done()` method. We pass the .done() method a function that will run when the Ajax call is done.
+
+```
+function handleResponse(data) {
+    console.log('the ajax request has finished!');
+    console.log(data);
+}
+
+$.ajax({
+    url: 'https://swapi.co/api/people/1/'
+}).done(handleResponse);
+```
+
+With the jQuery code:
+- we do not need to create an XHR object
+- instead of specifying that the request is a GET request, it defaults to that and we just provide the URL of the resource we're requesting
+- instead of setting `onload`, we use the `done()` method
+
+*** 
 
 ## Links
 
@@ -95,3 +135,4 @@ To Use The Response
 - [Using XMLHttpRequest](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/Using_XMLHttpRequest)
 - [New Tricks in XMLHttpRequest2](https://www.html5rocks.com/en/tutorials/file/xhr2/)
 - [XMLHttpRequest Living Standard](https://xhr.spec.whatwg.org/)
+- [jQuery.ajax()](http://api.jquery.com/jQuery.ajax/)
