@@ -12,9 +12,9 @@ git clone https://github.com/udacity/course-ajax.git
 
 Once you've cloned the project, you'll notice that it has three separate folders:
 
-1. `lesson-1-async-w-xhr`
-2. `lesson-2-async-w-jQuery`
-3. `lesson-3-async-w-fetch`
+- `lesson-1-async-w-xhr`
+- `lesson-2-async-w-jQuery`
+- `lesson-3-async-w-fetch`
 
 
 ##  Create Your Accounts
@@ -22,12 +22,12 @@ Once you've cloned the project, you'll notice that it has three separate folders
 To complete these final steps, you'll need accounts with [Unsplash](https://unsplash.com/) and [The New York Times](https://www.nytimes.com/).
 
 ### Unsplash
-- Create a developer account here - [https://unsplash.com/developers](https://unsplash.com/developers)
-- Next, create an application here - [https://unsplash.com/oauth/applications](https://unsplash.com/oauth/applications)
 
-this will give you an "Application ID" that you'll need to make requests
+- Create a developer account here - [https://unsplash.com/developers](https://unsplash.com/developers)
+- Next, create an application here - [https://unsplash.com/oauth/applications](https://unsplash.com/oauth/applications) (this will give you an "Application ID" that you'll need to make requests)
 
 ### The New York Times
-- Create a developer account here - [https://developer.nytimes.com/](https://developer.nytimes.com/)
+
+- Create a developer account here - [https://developer.nytimes.com/](https://developer.nytimes.com)
 - They'll email you your api-key (you'll need this to make requests)
 
