@@ -30,4 +30,5 @@ To complete these final steps, you'll need accounts with [Unsplash](https://unsp
 
 - Create a developer account here - [https://developer.nytimes.com/](https://developer.nytimes.com)
 - They'll email you your api-key (you'll need this to make requests)
+- Email contact: code@nytimes.com
 
