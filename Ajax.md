@@ -98,7 +98,7 @@ jQuery's `ajax()` method is used to handle all asynchronous requests. The most c
 $.ajax(<just a configuration object>);
 ```
 
-### Making an Ajax call
+### Making an Ajax Call
 
 A simple Ajax request would look like this:
 
@@ -107,7 +107,6 @@ $.ajax({
     url: 'https://swapi.co/api/people/1/'
 });
 ```
-
 
 Just like setting up an XHR object, the response is handled separately with a `.done()` method. We pass the .done() method a function that will run when the Ajax call is done.
 
@@ -126,6 +125,20 @@ With the jQuery code:
 - we do not need to create an XHR object
 - instead of specifying that the request is a GET request, it defaults to that and we just provide the URL of the resource we're requesting
 - instead of setting `onload`, we use the `done()` method
+
+### jQuery Methods
+
+jQuery has a number of other methods that can be used to make asynchronous calls. These methods are:
+
+- `get()`
+- `getJSON()`
+- `getScript()'
+- `post()`
+- `load()`
+
+Each one of these functions in turn calls jQuery's main `.ajax()` method. These are called "convenience methods" because they provide a convenient interface and do some default configuration of the request before calling `.ajax()`.
+
+It's often considered good practice to use the `$.ajax()` method over the jQuery provided convenience methods.
 
 *** 
 
