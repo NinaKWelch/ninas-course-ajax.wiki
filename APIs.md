@@ -92,6 +92,82 @@ function addImage(data) {}
 
 There are a number of methods on a Response object. Each one will let the code handle different response types.
 
+- `clone()` - Creates a clone of a Response object.
+- `error()` - Returns a new Response object associated with a network error.
+- `redirect()` - Creates a new response with a different URL.
+- `arrayBuffer()` - Returns a promise that resolves with an ArrayBuffer.
+- `blob()` - Returns a promise that resolves with a Blob (includes images).
+- `formData()` - Returns a promise that resolves with a FormData object.
+- `json()` - Returns a promise that resolves with a JSON object.
+- `text()` - Returns a promise that resolves with a USVString (text).
+
+### Using ES6 Arrow functions to shorten code
+
+We can convert the first .then() function that gets the response, calls the .json() method on it, and returns a Promise all to a single line with an Arrow function:
+
+```
+}).then(response => response.json())
+.then(addImage);
+
+function addImage(data) {
+    debugger;
+}
+```
+
+## Displaying the Response
+
+- Get the first image that's returned from Unsplash
+- Create a <figure> tag with the small image
+- Create a <figcaption> that displays the text that was searched for along with the first name of the person that took the image
+- If no images were returned, display an error message to the user
+
+```
+const responseContainer = document.querySelector('#response-container');
+
+function addImage(data) {
+    let htmlContent = '';
+    const firstImage = data.results[0];
+
+    if (firstImage) {
+        htmlContent = `<figure>
+            <img src="${firstImage.urls.small}" alt="${searchedForText}">
+            <figcaption>${searchedForText} by ${firstImage.user.name}</figcaption>
+        </figure>`;
+    } else {
+        htmlContent = 'Unfortunately, no image was returned for your search.'
+    }
+
+    responseContainer.insertAdjacentHTML('afterbegin', htmlContent);
+}
+
+```
+
+## Handling Errors
+
+Possible errors:
+
+- Issues with the network
+- Issues with the fetch request
+- Unsplash not having an image for the searched term (handled by addImage function)
+
+A Fetch request returns a Promise, so `.catch()` method to handle errors is available to us from the Promise API.
+
+```
+}).then(response => response.json())
+.then(addImage)
+.catch(e => requestError(e, 'image'));
+
+function addImage(data) {
+    debugger;
+}
+
+function requestError(e, part) {
+    console.log(e);
+    responseContainer.insertAdjacentHTML('beforeend', `<p class="network-warning">Oh no! There was an error making a request for the ${part}.</p>`);
+}
+```
+
+This code adds the `requestError` function and adds a `.catch()` request to the end of the Promise chain. The `.catch()` function will receive an error object (that we're storing in the e variable) and in turn calls `requestError` passing along the error object and the request that failed. If the Promise rejects anywhere along the line, the `requestError` function will log the error and display a warning message to the user that the request failed for some reason.
 
 
 ## Links
@@ -101,4 +177,5 @@ There are a number of methods on a Response object. Each one will let the code h
 - [Global Fetch](https://developer.mozilla.org/en-US/docs/Web/API/GlobalFetch/fetch)
 - [Using Fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
 - [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)
+- [Fetch API by David Walsh](https://davidwalsh.name/fetch) !!
 
