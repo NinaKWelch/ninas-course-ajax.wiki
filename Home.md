@@ -32,3 +32,6 @@ To complete these final steps, you'll need accounts with [Unsplash](https://unsp
 - They'll email you your api-key (you'll need this to make requests)
 - Email contact: code@nytimes.com
 
+# Debugging
+
+- [JavaScript Debugging Refrence](https://developers.google.com/web/tools/chrome-devtools/javascript/reference)
