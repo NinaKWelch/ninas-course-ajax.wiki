@@ -43,9 +43,54 @@ fetch('<URL-to-the-resource-that-is-being-requested>', {headers: requestHeaders}
 
 ```
 
-### Default HTTP Method
+### HTTP Methods
 
-The default HTTP method for a Fetch request is the GET method. We can choose a different HTTP method by passing a method property in the configuration object:
+The default HTTP method for a Fetch request is the [GET method](https://fetch.spec.whatwg.org/#requests). 
+
+We can choose a different HTTP method by passing a [method property](https://fetch.spec.whatwg.org/#methods) in the configuration object:
+
+```
+fetch(`https://api.unsplash.com/search/photos?page=1&query=${searchedForText}`, {
+    method: 'POST'
+});
+```
+
+This will send the request with the POST HTTP header.
+
+Fetch's specification does not limit what HTTP methods can be used, although it does recommend that all methods are written in uppercase for consistency with the HTTP Verbs specification.
+
+### Handling Response
+
+Fetch request will automatically return a promise that we can use to listen for the response. To handle response, all you have to do is call `.then()` on that Promise.
+
+```
+fetch(`https://api.unsplash.com/search/photos?page=1&query=${searchedForText}`, {
+    headers: {
+        Authorization: 'Client-ID abc123'
+    }
+}).then(function(response) {
+    // returned response
+});
+```
+
+### The Response Object
+
+A response object has information about the response itself, it doesn't have the data. To actually get the data, we need to get the "body" of the response.
+
+For example, if the API we're using will return JSON to us, we just need to call .json() on the response variable.
+
+The `.json()` method on a Response object returns a Promise, so we need to chain on another `.then()` to actually get and start using the returned data.
+
+```
+...
+}).then(function(response) {
+    return response.json();
+}).then(addImage);
+
+function addImage(data) {}
+```
+
+There are a number of methods on a Response object. Each one will let the code handle different response types.
 
 
 
